@@ -27,7 +27,7 @@ const EquipmentRepairing = () => {
               data-aos="fade-up"
               data-aos-duration="2500"
             >
-              — Muhammad Zuraiz Ahsan, Founder
+              — Founder
             </p>
 
             <div
