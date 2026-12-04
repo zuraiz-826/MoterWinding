@@ -20,7 +20,7 @@
   transition: all 0.2s ease-in-out;
 }
 .locationText:hover {
-  color: var(--custom-yellow-color);
+  color: #005a94;
   text-decoration: underline;
 }
 .socialLink {
@@ -32,7 +32,7 @@
   display: inline-block;
 }
 .socialLink:hover {
-  color: var(--custom-yellow-color);
+  color: #005a94;
   transform: translateY(-3px);
 }
 .topBarLeft {

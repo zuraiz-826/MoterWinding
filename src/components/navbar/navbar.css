@@ -11,7 +11,7 @@
 .customNavbar .nav-link {
   padding: 0rem 1rem !important;
   margin: 0 0.3rem;
-  color: #808285;
+  color: #5b6472;
   font-weight: 400;
   font-size: 0.9rem;
   font-family: "Figtree", sans-serif;
@@ -39,7 +39,7 @@
 }
 .brandName {
   font-weight: 700;
-  color: #808285;
+  color: #5b6472;
   font-size: 1.5rem;
 }
 .navbar-brand:hover {
@@ -66,6 +66,19 @@
 .customNavbar .dropdown-item.active {
   background: #262f53;
   color: #fff;
+}
+.customNavbar .industriesToggle {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+}
+.customNavbar .industriesToggle:focus-visible {
+  outline: 3px solid var(--theme-color);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 @media (max-width: 1200px) {
@@ -94,5 +107,22 @@
   .customNavbar .navbar-toggler:focus {
     outline: 0;
     box-shadow: none;
+  }
+  .customNavbar .navbar-toggler:focus-visible {
+    outline: 3px solid var(--theme-color);
+    outline-offset: 2px;
+  }
+  .customNavbar .dropdown-menu {
+    position: static;
+    top: auto;
+    width: 100%;
+    box-shadow: none;
+    border-top: 1px solid #eef3f8;
+  }
+  .customNavbar .dropdown-item {
+    padding-left: 1.5rem;
+  }
+  .customNavbar .navbar-nav {
+    padding-bottom: 0.5rem;
   }
 }

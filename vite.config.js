@@ -1,17 +1,29 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { getSiteConfig } from './site.config.mjs';
 
-export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: {
-      // Setup path aliases if needed
-      '@': path.resolve(__dirname, './src'),
+export default defineConfig(({ mode }) => {
+  // Load non-VITE_ variables from .env files too, while letting real process
+  // environment variables (Vercel) take precedence.
+  const fileEnv = loadEnv(mode, process.cwd(), '');
+  const site = getSiteConfig({ ...fileEnv, ...process.env });
+
+  return {
+    plugins: [react()],
+    define: {
+      // Replaced at build time in both the client and prerender bundles.
+      __SITE_URL__: JSON.stringify(site.siteUrl),
+      __NOINDEX__: JSON.stringify(site.noindex),
     },
-  },
-  build: {
-    outDir: 'dist', // Ensure the output directory matches Vercel's expectations
-    sourcemap: true, // Optional: Useful for debugging
-  },
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
+      },
+    },
+    build: {
+      outDir: 'dist',
+      sourcemap: false,
+    },
+  };
 });

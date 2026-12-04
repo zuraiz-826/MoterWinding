@@ -1,5 +1,6 @@
-import { FaLocationDot, FaLinkedin, FaPhone, FaVoicemail, FaEnvelope } from "react-icons/fa6";
-import "./topbar.css";
+import { FaLocationDot, FaPhone, FaEnvelope } from 'react-icons/fa6';
+import { business, telHref, mailtoHref } from '../../config/business';
+import './topbar.css';
 
 const Topbar = () => {
   return (
@@ -8,39 +9,25 @@ const Topbar = () => {
         <div className="topBar">
           <div className="topBarLeft">
             <a
-              href="https://www.google.com/maps?q=144+Ras+Al+Khor+St+-+Ras+Al+Khor+Industrial+Area+-+Dubai+-+United+Arab+Emirates"
+              href={business.mapLink}
               className="locationText"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <FaLocationDot className="locationIcon  " /> 144 Ras Al Khor St -
-              Ras Al Khor Industrial Area - Dubai - United Arab Emirates
-            </a> 
+              <FaLocationDot className="locationIcon" aria-hidden="true" />
+              {business.address.full}
+            </a>
+            <a href={telHref} className="locationText phoneNumberText">
+              <FaPhone className="locationIcon" aria-hidden="true" />
+              <span>{business.phoneDisplay}</span>
+            </a>
             <a
-              href="tel::+971505181836"
+              href={mailtoHref}
               className="locationText phoneNumberText"
             >
-              <FaPhone className="locationIcon" /> <span>+971505181836</span>{" "}
+              <FaEnvelope className="locationIcon" aria-hidden="true" />
+              <span>{business.email}</span>
             </a>
-
-            <a
-              href="mailto::as.equiprepair@gmail.com"
-              className="locationText phoneNumberText"
-            >
-              <FaEnvelope className="locationIcon" /> <span>as.equiprepair@gmail.com</span>{" "}
-            </a>
-          </div>
-          <div className="topBarRight">
-            <div className="social">
-              <a
-                href="https://sa.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="socialLink"
-              >
-                <FaLinkedin className="linkDinIcon" />
-              </a>
-            </div>
           </div>
         </div>
       </div>

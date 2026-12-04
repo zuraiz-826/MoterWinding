@@ -1,0 +1,399 @@
+.servicePage {
+  color: #262f53;
+}
+
+/* Shared inner-page hero */
+.innerHero {
+  background: linear-gradient(135deg, #0072bc 0%, #005a94 100%);
+  color: #fff;
+  padding: 2.5rem 0 4rem;
+}
+.breadcrumbNav {
+  margin-bottom: 1.5rem;
+}
+.breadcrumbList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.85rem;
+}
+.breadcrumbList li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.breadcrumbList li + li::before {
+  content: "/";
+  opacity: 0.6;
+}
+.breadcrumbList a {
+  color: #f2f8fd;
+  text-decoration: none;
+}
+.breadcrumbList a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.breadcrumbList [aria-current="page"] {
+  color: #fff;
+}
+.innerHeroHeading {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  color: #fff;
+}
+.innerHeroText {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #f2f8fd;
+  max-width: 640px;
+  margin: 0;
+}
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+.innerHero .mainBtn {
+  background: #fff;
+  border-color: #fff;
+  color: #0072bc;
+}
+.innerHero .mainBtn:hover {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+.innerHero .mainBtn.whatsappBtn {
+  background: #1a7f37;
+  border-color: #1a7f37;
+  color: #fff;
+}
+.innerHero .mainBtn.whatsappBtn:hover {
+  background: #146c2e;
+  border-color: #146c2e;
+  color: #fff;
+}
+.innerHero .mainBtn.serviceCallBtn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+.innerHero .mainBtn.serviceCallBtn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #0072bc;
+}
+
+.serviceHeroRow {
+  row-gap: 2rem;
+}
+.serviceHeroImage {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.2);
+}
+
+/* Content */
+.serviceContentSection {
+  padding: 4.5rem 0;
+}
+.serviceH2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #262f53;
+  margin: 0 0 1.25rem;
+  line-height: 1.2;
+}
+.serviceSpacedHeading {
+  margin-top: 2.5rem;
+}
+.serviceText {
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+.serviceList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.serviceList li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: #4b5563;
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+.serviceList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #0072bc;
+}
+.equipmentCard {
+  background: #f4f8fc;
+  border-radius: 16px;
+  padding: 1.75rem;
+  border-top: 4px solid #0072bc;
+}
+.equipmentHeading {
+  font-size: 1.35rem;
+}
+.equipmentList {
+  gap: 0.6rem;
+}
+.workshopBlock {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d7e4ef;
+}
+.workshopBlock h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #262f53;
+  margin: 0 0 0.5rem;
+}
+.workshopBlock p {
+  color: #4b5563;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin-bottom: 0.6rem;
+}
+.workshopBlock a {
+  color: #0072bc;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Process */
+.processSection {
+  background: #f4f8fc;
+  padding: 4.5rem 0;
+}
+.processHeading {
+  text-align: center;
+}
+.processGrid {
+  list-style: none;
+  padding: 0;
+  margin: 2.5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+.processStep {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.4rem;
+  box-shadow: 0 8px 20px rgba(38, 47, 83, 0.07);
+}
+.stepNumber {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #0072bc;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+.processStep h3 {
+  font-size: 1.02rem;
+  color: #262f53;
+  font-weight: 700;
+  margin: 0 0 0.45rem;
+}
+.processStep p {
+  margin: 0;
+  color: #5b6472;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* Industries */
+.industriesSection {
+  padding: 4rem 0;
+}
+.industryChips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.industryChips li {
+  background: #fff;
+  border: 1px solid #cfe1f1;
+  color: #262f53;
+  border-radius: 999px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.88rem;
+}
+
+/* CTA */
+.ctaSection {
+  background: #262f53;
+  color: #fff;
+  padding: 3.5rem 0;
+}
+.ctaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.ctaSection h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.5rem;
+}
+.ctaSection p {
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  max-width: 600px;
+  line-height: 1.6;
+}
+.ctaActions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.ctaSection .mainBtn {
+  background: #1a7f37;
+  border-color: #1a7f37;
+  color: #fff;
+}
+.ctaSection .mainBtn:hover {
+  background: #146c2e;
+  border-color: #146c2e;
+  color: #fff;
+}
+.ctaSection .mainBtn.serviceCallBtn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #fff;
+}
+.ctaSection .mainBtn.serviceCallBtn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #262f53;
+}
+
+/* Related */
+.relatedSection {
+  padding: 4rem 0 5rem;
+}
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+.relatedCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e3edf6;
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.relatedCard:hover,
+.relatedCard:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(38, 47, 83, 0.12);
+}
+.relatedCard:focus-visible {
+  outline: 3px solid #0072bc;
+  outline-offset: 3px;
+}
+.relatedCard img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background: #f4f8fc;
+}
+.relatedCardBody {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.relatedCardBody h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #262f53;
+  margin: 0;
+}
+.relatedCardBody svg {
+  color: #0072bc;
+  flex-shrink: 0;
+}
+.relatedContact {
+  margin: 2rem 0 0;
+  font-size: 0.92rem;
+  color: #5b6472;
+}
+.relatedContact a {
+  color: #0072bc;
+  font-weight: 600;
+  text-decoration: none;
+}
+.relatedContact a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 992px) {
+  .innerHero {
+    padding: 2rem 0 3rem;
+  }
+  .innerHeroHeading {
+    font-size: 2rem;
+  }
+  .serviceHeroImage {
+    height: 280px;
+  }
+  .serviceContentSection,
+  .processSection,
+  .industriesSection,
+  .relatedSection {
+    padding: 3rem 0;
+  }
+  .serviceH2 {
+    font-size: 1.5rem;
+  }
+  .ctaSection {
+    padding: 2.5rem 0;
+  }
+  .ctaSection h2 {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,76 @@
+@import "../components/ServicePage/servicepage.css";
+
+.contactHero {
+  padding-bottom: 3rem;
+}
+.contactQuickCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.18);
+  display: grid;
+  gap: 1.1rem;
+}
+.quickLink {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: #262f53;
+}
+.quickLink:hover .quickValue {
+  text-decoration: underline;
+}
+.quickIcon {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #eaf3fb;
+  color: #0072bc;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+.quickIconGreen {
+  background: #e8f8ea;
+  color: #2f9e44;
+}
+.quickLink strong {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+.quickValue {
+  display: block;
+  color: #0072bc;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+.contactMeta {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  color: #f2f8fd;
+  font-size: 0.9rem;
+  display: grid;
+  gap: 0.35rem;
+}
+.contactMeta p {
+  margin: 0;
+}
+.contactMeta strong {
+  color: #fff;
+}
+
+@media (max-width: 992px) {
+  .contactQuickCard {
+    padding: 1.25rem;
+  }
+}
