@@ -1,123 +1,173 @@
-import { useState } from "react";
-import "./navbar.css";
-import { FaWhatsapp } from "react-icons/fa6";
-import { MdArrowDropDown } from "react-icons/md";
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FaWhatsapp } from 'react-icons/fa6';
+import { MdArrowDropDown } from 'react-icons/md';
+import { business } from '../../config/business';
+import { INDUSTRIES } from '../../data/industries';
+import './navbar.css';
 
 const Navbar = () => {
-  const [show, setShow] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
+  const [industriesOpen, setIndustriesOpen] = useState(false);
+  const dropdownRef = useRef(null);
+  const triggerRef = useRef(null);
+  const location = useLocation();
+
+  useEffect(() => {
+    setNavOpen(false);
+    setIndustriesOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!industriesOpen) return undefined;
+
+    const handlePointerDown = (event) => {
+      if (!dropdownRef.current?.contains(event.target)) {
+        setIndustriesOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIndustriesOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [industriesOpen]);
+
+  const closeMenus = () => {
+    setNavOpen(false);
+    setIndustriesOpen(false);
+  };
+
+  const handleDropdownBlur = (event) => {
+    if (!event.currentTarget.contains(event.relatedTarget)) {
+      setIndustriesOpen(false);
+    }
+  };
+
+  const focusFirstItem = () => {
+    requestAnimationFrame(() => {
+      dropdownRef.current
+        ?.querySelector('.dropdown-item')
+        ?.focus();
+    });
+  };
+
   return (
-    <nav className="navbar navbar-expand-xl  customNavbar">
+    <nav className="navbar navbar-expand-xl customNavbar">
       <div className="container-xl">
-        <a className="navbar-brand" href="#">
+        <Link className="navbar-brand" to="/" onClick={closeMenus}>
           <span className="brandName"> Azhar Suhail </span> Equipment Repairing
-        </a>
+        </Link>
         <button
           className="navbar-toggler"
           type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
           aria-controls="navbarNav"
-          aria-expanded="false"
+          aria-expanded={navOpen}
           aria-label="Toggle navigation"
+          onClick={() => setNavOpen((open) => !open)}
         >
           <span className="navbar-toggler-icon"></span>
         </button>
-        <div className="collapse navbar-collapse" id="navbarNav">
+        <div
+          className={`collapse navbar-collapse ${navOpen ? 'show' : ''}`}
+          id="navbarNav"
+        >
           <ul className="navbar-nav ms-auto">
             <li className="nav-item">
-              <a className="nav-link " href="#hero">
+              <Link className="nav-link" to="/" onClick={closeMenus}>
                 Home
-              </a>
+              </Link>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#services">
+              <Link
+                className="nav-link"
+                to="/#services"
+                onClick={closeMenus}
+              >
                 Services
-              </a>
+              </Link>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#about">
+              <Link className="nav-link" to="/#about" onClick={closeMenus}>
                 About
-              </a>
+              </Link>
             </li>
             <li
               className="nav-item dropdown"
-              onMouseLeave={() => {
-                setShow(false);
-              }}
+              ref={dropdownRef}
+              onBlur={handleDropdownBlur}
             >
-              <a
-                className="nav-link  "
-                href="Industries"
-                onMouseEnter={() => {
-                  setShow(true);
+              <button
+                type="button"
+                id="industries-trigger"
+                ref={triggerRef}
+                className="nav-link dropdown-toggle industriesToggle"
+                aria-expanded={industriesOpen}
+                aria-controls="industries-menu"
+                aria-haspopup="true"
+                onClick={() => setIndustriesOpen((open) => !open)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowDown') {
+                    event.preventDefault();
+                    setIndustriesOpen(true);
+                    focusFirstItem();
+                  }
                 }}
               >
-                Industries <MdArrowDropDown className="dropArrowDown ms-2" />
-              </a>
+                Industries
+                <MdArrowDropDown
+                  className="dropArrowDown ms-2"
+                  aria-hidden="true"
+                />
+              </button>
               <ul
-                className={`dropdown-menu ${show && "show"}`}
-                aria-labelledby="industriesDropdown"
+                className={`dropdown-menu ${industriesOpen ? 'show' : ''}`}
+                id="industries-menu"
+                aria-labelledby="industries-trigger"
               >
                 <li>
-                  <a
-                    className={`dropdown-item `}
-                    href="#SwimmingPools"
+                  <Link
+                    className="dropdown-item"
+                    to="/#Industries"
+                    onClick={closeMenus}
                   >
-                  Swimming Pools
-                  </a>
+                    Industries overview
+                  </Link>
                 </li>
-                <li>
-                  <a
-                    className={`dropdown-item `}
-                    href="#RealEstate"
-                  >
-                    Real estate & Property manage
-                  </a>
-                </li>
-                
-                <li>
-                <a
-                    className={`dropdown-item `}
-                    href="#WaterAndSewage"
-                  >
-                    Water & sewerage
-                  </a>
-                </li>
-                
-                <li>
-                <a
-                    className={`dropdown-item `}
-                    href="#ManufacturingAndIndustry"
-                  >
-                    Manufacturing & Industrial Factory
-                  </a>
-                </li>
-                <li>
-                <a
-                    className={`dropdown-item `}
-                    href="#Hospitality"
-                  >
-                    Hospitality
-                  </a>
-                </li>
-                <li>
-                <a
-                    className={`dropdown-item `}
-                    href="#constructionsCompanies"
-                  >
-                    Construction Companies
-                  </a>
-                </li>
+                {INDUSTRIES.map((industry) => (
+                  <li key={industry.id}>
+                    <Link
+                      className="dropdown-item"
+                      to={`/#${industry.id}`}
+                      onClick={closeMenus}
+                    >
+                      {industry.title}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </li>
             <li className="nav-item">
-              <a className="nav-link" href="#contact">
+              <Link className="nav-link" to="/contact-us" onClick={closeMenus}>
                 Get in touch
-              </a>
+              </Link>
             </li>
           </ul>
-          <a href="https://wa.me/+971505181836" target="_blank" className="mainBtn ms-1" >
-            <FaWhatsapp className="whatsappIcon" />
+          <a
+            href={business.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mainBtn ms-1"
+          >
+            <FaWhatsapp className="whatsappIcon" aria-hidden="true" />
             WhatsApp Us
           </a>
         </div>

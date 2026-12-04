@@ -1,7 +1,11 @@
 .EquipmentRepairing {
     padding: 4rem 0;
     padding-bottom: 2rem;
-    background-image: url("../../assets/section-bg-img.jpg");
+    background-image: linear-gradient(
+        rgba(0, 45, 75, 0.78),
+        rgba(0, 45, 75, 0.78)
+      ),
+      url("../../assets/section-bg-img.jpg");
     background-size: cover;
     background-position: center center;
     text-align: center;

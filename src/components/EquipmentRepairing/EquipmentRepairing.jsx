@@ -1,4 +1,5 @@
-import "./EquipmentRepairing.css";
+import { Link } from 'react-router-dom';
+import './EquipmentRepairing.css';
 
 const EquipmentRepairing = () => {
   return (
@@ -6,21 +7,16 @@ const EquipmentRepairing = () => {
       <div className="container">
         <div className="col-lg-10 mx-auto">
           <div className="EquipmentRepairingTextContent">
-            <h1
-              className="mdHeading" 
-            >
-              Azhar Suhail Equipment Repairing 
-              <span > 
-                Better Performance, Better Value.
-              </span>
-            </h1>
+            <h2 className="mdHeading">
+              Azhar Suhail Equipment Repairing
+              <span>Motor, pump and generator repair in Dubai.</span>
+            </h2>
 
             <p className="mainText" data-aos="fade-up" data-aos-duration="2000">
-              &quot;Empowering industries with top-quality motor rewinding
-              services that exceed expectations. Our commitment to excellence
-              ensures superior performance at a cost that beats the competition.
-              Experience reliability and efficiency that set the industry
-              standard—today, tomorrow, and beyond.&quot;
+              &quot;We keep industrial equipment moving with motor rewinding and
+              repair work carried out at our Ras Al Khor workshop. Every job
+              starts with an inspection and a quotation, so you know what is
+              being done before work begins.&quot;
             </p>
             <p
               className="founterText"
@@ -31,13 +27,13 @@ const EquipmentRepairing = () => {
             </p>
 
             <div
-              className="heroBtn "
+              className="heroBtn"
               data-aos="fade-up"
               data-aos-duration="3000"
             >
-              <a href="#" className="mainBtn">
-                Find out why we are the best
-              </a>
+              <Link to="/contact-us" className="mainBtn">
+                Request a quotation
+              </Link>
             </div>
           </div>
         </div>

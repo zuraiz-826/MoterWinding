@@ -1,55 +1,49 @@
-import { useEffect, useState } from "react";
-import "./countStyling.css";
-import CountUp from "react-countup";
-import elemntor from "../../assets/elementor-work.svg"; 
+import './countStyling.css';
+import elemntor from '../../assets/optimized/elementor-work.svg';
 
+/**
+ * The old site displayed "15+ years" and "1100+ projects" in different places,
+ * but neither figure could be verified. Non-numeric facts are shown instead
+ * until the business confirms the numbers.
+ */
 const CountSection = () => {
-    const [startCount, setStartCount] = useState(false)
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(([entry]) => {
-            if(entry.isIntersecting){
-                setStartCount(true)
-            }
-        },
-        {threshold: 0.5}
-    );
-
-    const section = document.querySelector('.countSection');
-    if(section){
-        observer.observe(section)
-    }
-    
-    return () => {
-        if(section) {
-            observer.unobserve(section)
-        }
-    }
-    }) 
-
   return (
-    <section className="countSection">
+    <section className="countSection" aria-labelledby="at-a-glance">
       <div className="container">
         <div className="col-lg-7 mx-auto">
+          <h2 id="at-a-glance" className="visually-hidden">
+            Azhar Suhail Equipment Repairing at a glance
+          </h2>
           <div className="countSectionContainer">
             <div className="row">
               <div className="col-lg-6">
                 <div className="countNumberContent">
-                  <h1 className="mdHeading">{startCount && <CountUp start={0} end={15} duration={2} />}+</h1>
-                  <p className="mainText">years of <br /> experience</p>
+                  <p className="mdHeading">Dubai</p>
+                  <p className="mainText">
+                    workshop in <br /> Ras Al Khor
+                  </p>
                 </div>
               </div>
               <div className="col-lg-6">
                 <div className="countNumberContent">
-                <h1 className="mdHeading">{startCount && <CountUp start={0} end={1100} duration={2} />}+</h1>
-                <p className="mainText">projects <br /> completed</p>
+                  <p className="mdHeading">B2B</p>
+                  <p className="mainText">
+                    commercial and <br /> industrial clients
+                  </p>
                 </div>
-              </div>  
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <img src={elemntor} alt="elemenor icon" className="countElementorImg" />  
+      <img
+        src={elemntor}
+        alt=""
+        aria-hidden="true"
+        className="countElementorImg"
+        loading="lazy"
+        decoding="async"
+      />
     </section>
   );
 };

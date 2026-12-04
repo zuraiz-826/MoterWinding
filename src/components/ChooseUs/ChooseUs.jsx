@@ -1,40 +1,41 @@
-import React from "react";
-import "./ChooseUs.css";
-import elemntor from "../../assets/elementor-work.svg"; 
+import './ChooseUs.css';
+import elemntor from '../../assets/optimized/elementor-work.svg';
 
 const ChooseUs = () => {
- 
-
   return (
     <section className="aboutus ChooseUsSection">
-      <img src={elemntor} alt="elemenor icon" className="elementorImg" /> 
-      <div className="col-lg-7 mx-lg-auto"> 
+      <img
+        src={elemntor}
+        alt=""
+        aria-hidden="true"
+        className="elementorImg"
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="col-lg-7 mx-lg-auto">
         <div className="chooseUsContent">
-          <h1 className="mdHeading">Why Choose Us?</h1>
+          <h2 className="mdHeading">Why Choose Us?</h2>
           <ul className="orderList">
             <li className="mainText">
-              Affordable Prices: Starting from AED 200.
+              A workshop in Ras Al Khor Industrial Area, Dubai.
             </li>
             <li className="mainText">
-              Quick Turnaround: Same-day service for most repairs.{" "}
+              Motor rewinding, pump repair and generator servicing from one
+              team.
             </li>
             <li className="mainText">
-              Special Discounts: Loyalty rewards for repeat customers and bulk
-              service discounts.{" "}
+              An inspection and quotation before repair work begins.
             </li>
             <li className="mainText">
-              Expert Technicians: Skilled professionals for all types of motor
-              repairs.{" "}
+              Support for commercial, industrial and hospitality customers.
             </li>
           </ul>
-          <p className="mainText  mx-auto">
-            <span>Note</span>
-            "All prices mentioned are for workshop-based services. On-site
-            service is available for AED 200, including inspection
-            and installation."
-          </p> 
+          <p className="mainText mx-auto">
+            <span>Next step</span>
+            Contact us with the equipment details and symptoms to arrange an
+            inspection.
+          </p>
         </div>
-      
       </div>
     </section>
   );
